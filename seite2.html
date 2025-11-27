@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miss Faym – Seite 2</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: url('BACKGROUND_IMAGE.png') repeat center center;
+      background-size: initial;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      color: #5a046d;
+    }
+
+.title-img {
+width: 80%;
+max-width: 700px;
+margin-top: 20px;
+}
+
+    h1 {
+      margin-top: 40px;
+      font-size: 3rem;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ff6fe8;
+    }
+
+    .stars-row {
+      margin-top: 60px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .stars-row img {
+      width: 160px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .stars-row img:hover {
+      transform: scale(1.08);
+    }
+
+    /* POPUP OVERLAY */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-box {
+      background: #000;
+      padding: 10px;
+      border-radius: 8px;
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+      box-shadow: 0 0 20px #ffcc00;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Fragezeichen blinkt, wenn freigeschaltet */
+    @keyframes blinkStar {
+      0%, 100% {
+        filter: drop-shadow(0 0 4px #ffb6f5);
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 14px #ff3ad7);
+        transform: scale(1.12);
+      }
+    }
+
+    .blink {
+      animation: blinkStar 1s infinite;
+    }
+
+    /* Feuerwerk */
+    #fireworks {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: url('fireworks.gif') center center / cover no-repeat;
+      z-index: 5000;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* Berlin-Katzerl groß */
+    .berlin-big {
+      max-width: 95vw;
+      max-height: 95vh;
+      cursor: pointer;
+      animation: berlinPop 0.6s ease-out forwards;
+    }
+
+    @keyframes berlinPop {
+      0% {
+        transform: scale(0.1) rotate(-10deg);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.15) rotate(3deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    /* YouTube responsive */
+    .video-container {
+      width: 80vw;
+      max-width: 900px;
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Autoplay Audio für Seite 2 (nur dieses!) -->
+  <audio src="seite2.mp3" autoplay style="display:none;"></audio>
+
+  <!-- Berlin-Audio wird NICHT automatisch abgespielt -->
+  <audio id="berlinAudio" src="berlin.mp3"></audio>
+
+<img src="MISS_FAYM_EINIGIEREN.png" alt="Miss Faym am Einigieren" class="title-img">
+
+  <div class="stars-row">
+    <!-- MODE-KATZERL -->
+    <img src="MODE_KATZERL.png" alt="Mode-Katzerl" onclick="openPopupMode()">
+
+    <!-- POLE-KATZERL -->
+    <img src="POLE_KATZERL.png" alt="Pole-Katzerl" onclick="openPopupPole()">
+
+    <!-- FRAGEZEICHEN: Start grau -->
+    <img id="frageStern" src="fragezeichen_grau.png" alt="Fragezeichen" onclick="onFrageClick()">
+
+    <!-- SCHMUSE-KATZERL -->
+    <img src="SCHMUSE_KATZERL.png" alt="Schmuse-Katzerl" onclick="openPopupSchmuse()">
+
+    <!-- PARTY-KATZERL -->
+    <img src="PARTY_KATZERL.png" alt="Party-Katzerl" onclick="openPopupParty()">
+  </div>
+
+  <!-- Feuerwerk -->
+  <div id="fireworks"></div>
+
+  <!-- MODE POPUP -->
+  <div id="popupOverlayMode" class="overlay">
+    <div class="popup-box">
+      <button class="close-btn" onclick="closePopupMode()">✖</button>
+      <video id="popupVideoMode" width="600" controls>
+        <source src="mode_katzerl.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- POLE POPUP -->
+  <div id="popupOverlayPole" class="overlay">
+    <div class="popup-box">
+      <button class="close-btn" onclick="closePopupPole()">✖</button>
+      <video id="popupVideoPole" width="600" controls>
+        <source src="pole_katzerl.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- SCHMUSE POPUP -->
+  <div id="popupOverlaySchmuse" class="overlay">
+    <div class="popup-box">
+      <button class="close-btn" onclick="closePopupSchmuse()">✖</button>
+      <video id="popupVideoSchmuse" width="600" controls>
+        <source src="schmuse_katzerl.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- PARTY POPUP -->
+  <div id="popupOverlayParty" class="overlay">
+    <div class="popup-box">
+      <button class="close-btn" onclick="closePopupParty()">✖</button>
+      <video id="popupVideoParty" width="600" controls>
+        <source src="party_katzerl.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- BERLIN-KATZERL-STERN (nach Klick auf Fragezeichen) -->
+  <div id="popupOverlayBerlinStar" class="overlay">
+    <div class="popup-box" style="background: transparent; box-shadow:none;">
+      <img src="BERLIN_KATZERL.png" alt="Berlin-Katzerl" class="berlin-big" onclick="openBerlinVideo()">
+    </div>
+  </div>
+
+  <!-- YOUTUBE-VIDEO-POPUP -->
+  <div id="popupOverlayBerlinVideo" class="overlay">
+    <div class="popup-box">
+      <button class="close-btn" onclick="closeBerlinVideo()">✖</button>
+      <div class="video-container">
+        <iframe
+          id="berlinYoutube"
+          src=""
+          title="Berlin-Katzerl Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    let clickedMode = false;
+    let clickedPole = false;
+    let clickedSchmuse = false;
+    let clickedParty = false;
+
+    function checkFrageStern() {
+      if (clickedMode && clickedPole && clickedSchmuse && clickedParty) {
+        const f = document.getElementById("frageStern");
+        f.src = "fragezeichen_stern.png";
+        f.classList.add("blink");
+      }
+    }
+
+    /* --- MODE --- */
+    function openPopupMode() {
+      clickedMode = true;
+      checkFrageStern();
+      document.getElementById("popupOverlayMode").style.display = "flex";
+      const v = document.getElementById("popupVideoMode");
+      v.currentTime = 0;
+      v.play();
+    }
+
+    function closePopupMode() {
+      const v = document.getElementById("popupVideoMode");
+      v.pause();
+      v.currentTime = 0;
+      document.getElementById("popupOverlayMode").style.display = "none";
+    }
+
+    /* --- POLE --- */
+    function openPopupPole() {
+      clickedPole = true;
+      checkFrageStern();
+      document.getElementById("popupOverlayPole").style.display = "flex";
+      const v = document.getElementById("popupVideoPole");
+      v.currentTime = 0;
+      v.play();
+    }
+
+    function closePopupPole() {
+      const v = document.getElementById("popupVideoPole");
+      v.pause();
+      v.currentTime = 0;
+      document.getElementById("popupOverlayPole").style.display = "none";
+    }
+
+    /* --- SCHMUSE --- */
+    function openPopupSchmuse() {
+      clickedSchmuse = true;
+      checkFrageStern();
+      document.getElementById("popupOverlaySchmuse").style.display = "flex";
+      const v = document.getElementById("popupVideoSchmuse");
+      v.currentTime = 0;
+      v.play();
+    }
+
+    function closePopupSchmuse() {
+      const v = document.getElementById("popupVideoSchmuse");
+      v.pause();
+      v.currentTime = 0;
+      document.getElementById("popupOverlaySchmuse").style.display = "none";
+    }
+
+    /* --- PARTY --- */
+    function openPopupParty() {
+      clickedParty = true;
+      checkFrageStern();
+      document.getElementById("popupOverlayParty").style.display = "flex";
+      const v = document.getElementById("popupVideoParty");
+      v.currentTime = 0;
+      v.play();
+    }
+
+    function closePopupParty() {
+      const v = document.getElementById("popupVideoParty");
+      v.pause();
+      v.currentTime = 0;
+      document.getElementById("popupOverlayParty").style.display = "none";
+    }
+
+    /* --- FEUERWERK --- */
+    function showFireworks() {
+      const fw = document.getElementById("fireworks");
+      fw.style.display = "block";
+      setTimeout(() => {
+        fw.style.display = "none";
+      }, 1500);
+    }
+
+    /* --- FRAGEZEICHEN-KLICK --- */
+    function onFrageClick() {
+      const f = document.getElementById("frageStern");
+      // Nur reagieren, wenn schon pink
+      if (!f.src.includes("fragezeichen_stern")) return;
+
+      showFireworks();
+      document.getElementById("popupOverlayBerlinStar").style.display = "flex";
+
+      // Berlin-Audio abspielen NUR hier
+      const berlinAudio = document.getElementById("berlinAudio");
+      if (berlinAudio) {
+        berlinAudio.currentTime = 0;
+        berlinAudio.play().catch(() => {});
+      }
+    }
+
+    /* --- BERLIN-STERN -> YOUTUBE --- */
+    function openBerlinVideo() {
+      // Berlin-Stern-Overlay schließen
+      document.getElementById("popupOverlayBerlinStar").style.display = "none";
+
+      // Optional: Berlin-Audio stoppen, wenn Video startet
+      const berlinAudio = document.getElementById("berlinAudio");
+      if (berlinAudio) {
+        berlinAudio.pause();
+        berlinAudio.currentTime = 0;
+      }
+
+      const frame = document.getElementById("berlinYoutube");
+      // Deine YouTube-ID hier einsetzen
+      frame.src = "https://www.youtube.com/embed/2siuXa6rtMY?autoplay=1";
+
+      document.getElementById("popupOverlayBerlinVideo").style.display = "flex";
+    }
+
+    function closeBerlinVideo() {
+      const frame = document.getElementById("berlinYoutube");
+      frame.src = ""; // stoppt das Video
+      document.getElementById("popupOverlayBerlinVideo").style.display = "none";
+
+      // Sicherheitshalber Berlin-Audio stoppen
+      const berlinAudio = document.getElementById("berlinAudio");
+      if (berlinAudio) {
+        berlinAudio.pause();
+        berlinAudio.currentTime = 0;
+      }
+    }
+  </script>
+
+</body>
+</html>
